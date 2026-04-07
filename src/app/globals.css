@@ -1,0 +1,138 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f5f2ff;
+  --foreground: #1d1633;
+  --card: rgba(255, 255, 255, 0.8);
+  --card-strong: #ffffff;
+  --panel: rgba(255, 255, 255, 0.62);
+  --muted: #ece7ff;
+  --muted-foreground: #655889;
+  --border: rgba(117, 84, 221, 0.16);
+  --primary: #6d4aff;
+  --primary-foreground: #ffffff;
+  --accent: #b991ff;
+  --accent-foreground: #2d175d;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --shadow: 0 22px 60px rgba(39, 22, 96, 0.12);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-strong: var(--card-strong);
+  --color-panel: var(--panel);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-space-grotesk);
+  --font-mono: var(--font-geist-mono);
+}
+
+.dark {
+  --background: #0c0820;
+  --foreground: #f4f0ff;
+  --card: rgba(20, 14, 44, 0.8);
+  --card-strong: rgba(25, 18, 54, 0.92);
+  --panel: rgba(15, 10, 34, 0.65);
+  --muted: rgba(88, 68, 150, 0.24);
+  --muted-foreground: #b0a6d7;
+  --border: rgba(145, 122, 243, 0.18);
+  --primary: #8b6bff;
+  --primary-foreground: #ffffff;
+  --accent: #c7b4ff;
+  --accent-foreground: #160c33;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  background-image:
+    radial-gradient(circle at top left, rgba(162, 126, 255, 0.18), transparent 28%),
+    radial-gradient(circle at 82% 3%, rgba(108, 75, 255, 0.16), transparent 22%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(245, 242, 255, 0.96));
+}
+
+.dark body {
+  background-image:
+    radial-gradient(circle at top left, rgba(139, 107, 255, 0.2), transparent 26%),
+    radial-gradient(circle at 82% 3%, rgba(95, 74, 201, 0.18), transparent 22%),
+    linear-gradient(180deg, rgba(10, 8, 26, 0.94), rgba(10, 7, 22, 1));
+}
+
+::selection {
+  background: rgba(109, 74, 255, 0.18);
+  color: var(--foreground);
+}
+
+.surface {
+  border: 1px solid var(--border);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.surface-strong {
+  border: 1px solid var(--border);
+  background: var(--card-strong);
+  box-shadow: var(--shadow);
+}
+
+.grid-surface {
+  background-image:
+    linear-gradient(to right, rgba(141, 116, 242, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(141, 116, 242, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark .grid-surface {
+  background-image:
+    linear-gradient(to right, rgba(186, 170, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(186, 170, 255, 0.08) 1px, transparent 1px);
+}
+
+.text-gradient {
+  background: linear-gradient(120deg, var(--foreground), var(--primary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.noise-mask::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(109, 74, 255, 0.07) 0.8px, transparent 0.8px);
+  background-size: 18px 18px;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.hide-scrollbar {
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
